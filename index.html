@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Name - Personal Portfolio</title>
+    
+    <!-- Google Fonts for a nicer typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <!-- All CSS styling is included here inside the <style> tag -->
+    <style>
+        /* CSS Variables for easy theme customization */
+        :root {
+            --primary-color: #007bff; /* A nice, professional blue */
+            --secondary-color: #6c757d; /* A muted gray for text */
+            --background-color: #f8f9fa; /* Light gray page background */
+            --surface-color: #ffffff; /* White for cards and sections */
+            --gradient-start: #0d6efd;
+            --gradient-end: #0dcaf0;
+            --shadow-color: rgba(0, 0, 0, 0.1);
+            --font-family: 'Poppins', sans-serif;
+        }
+
+        /* --- General Body & Reset Styles --- */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: var(--font-family);
+            line-height: 1.7;
+            background-color: var(--background-color);
+            color: var(--secondary-color);
+            padding: 2rem 1rem;
+        }
+
+        /* --- Main Container --- */
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background-color: var(--surface-color);
+            border-radius: 15px;
+            box-shadow: 0 10px 30px var(--shadow-color);
+            overflow: hidden; /* Ensures child elements respect the border radius */
+        }
+
+        /* --- Header & Profile Section --- */
+        .header {
+            background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
+            color: white;
+            padding: 50px 30px;
+            text-align: center;
+            position: relative;
+        }
+
+        .profile-picture {
+            width: 160px;
+            height: 160px;
+            border-radius: 50%;
+            border: 6px solid rgba(255, 255, 255, 0.8);
+            object-fit: cover;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s ease-in-out;
+        }
+        .profile-picture:hover {
+            transform: scale(1.05);
+        }
+
+        .header h1 {
+            margin: 20px 0 10px;
+            font-size: 2.8em;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .header .tagline {
+            margin: 0;
+            font-size: 1.3em;
+            font-weight: 300;
+            opacity: 0.9;
+        }
+
+        /* --- Main Content Area --- */
+        main {
+            padding: 30px;
+        }
+
+        /* --- Reusable Section Styles --- */
+        .section {
+            margin-bottom: 40px;
+        }
+
+        .section h2 {
+            font-size: 2em;
+            color: #333;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid var(--primary-color);
+            display: inline-block;
+        }
+
+        .section p {
+            font-size: 1.1em;
+            color: #555;
+        }
+
+        /* --- Skills List (Pill/Tag style) --- */
+        .skills-list {
+            list-style: none;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 10px;
+        }
+
+        .skills-list li {
+            background-color: #e9ecef;
+            color: var(--primary-color);
+            padding: 10px 20px;
+            border-radius: 50px; /* Pill shape */
+            font-weight: 600;
+            font-size: 0.95em;
+            transition: background-color 0.3s, color 0.3s;
+        }
+        .skills-list li:hover {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        /* --- Projects Section --- */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: 1fr; /* Default for mobile */
+            gap: 25px;
+        }
+        
+        .project-card {
+            background-color: var(--background-color);
+            border: 1px solid #e0e0e0;
+            border-radius: 10px;
+            padding: 25px;
+            transition: box-shadow 0.3s, transform 0.3s;
+        }
+        .project-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px var(--shadow-color);
+        }
+        .project-card h3 {
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+
+        /* --- Contact Section & Social Links --- */
+        .contact-section {
+            text-align: center;
+        }
+
+        .social-links {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 25px;
+        }
+
+        .social-links a {
+            text-decoration: none;
+            color: white;
+            background-color: var(--primary-color);
+            font-weight: 600;
+            padding: 12px 25px;
+            border-radius: 8px;
+            transition: background-color 0.3s, transform 0.2s;
+            display: inline-block;
+        }
+        .social-links a:hover {
+            background-color: #0056b3; /* Darker blue on hover */
+            transform: translateY(-3px);
+        }
+
+        /* --- Footer --- */
+        .footer {
+            text-align: center;
+            padding: 25px;
+            font-size: 0.9em;
+            color: #888;
+            background-color: #e9ecef;
+        }
+
+        /* --- Responsive Design for Larger Screens --- */
+        @media (min-width: 768px) {
+            .projects-grid {
+                grid-template-columns: repeat(2, 1fr); /* 2 columns for tablets and desktops */
+            }
+            main {
+                padding: 40px 50px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+
+        <!-- =================================== -->
+        <!-- HEADER & PROFILE INFORMATION        -->
+        <!-- =================================== -->
+        <header class="header">
+            <!-- 
+                IMPORTANT: Replace this placeholder link with a direct link to YOUR photo.
+                You can upload a photo to a site like Imgur and use the "Direct Link".
+            -->
+            <img src="https://i.imgur.com/your-image-code.jpg" alt="Your Name" class="profile-picture">
+            
+            <!-- EDIT: Your Name -->
+            <h1>Jane Smith</h1>
+            
+            <!-- EDIT: Your Title or Tagline -->
+            <p class="tagline">Full-Stack Software Engineer | Lifelong Learner</p>
+        </header>
+
+        <!-- =================================== -->
+        <!-- MAIN CONTENT SECTIONS               -->
+        <!-- =================================== -->
+        <main>
+            <!-- ABOUT ME SECTION -->
+            <section class="section">
+                <h2>About Me</h2>
+                <!-- EDIT: Write a paragraph or two about yourself -->
+                <p>
+                    I am a results-driven software engineer with over 5 years of experience in developing, testing, and maintaining scalable web applications. My passion lies in solving complex problems and turning innovative ideas into reality through clean, efficient code. I thrive in collaborative environments and am always eager to learn new technologies to stay at the forefront of the industry.
+                </p>
+            </section>
+
+            <!-- SKILLS SECTION -->
+            <section class="section">
+                <h2>Core Skills</h2>
+                <!-- EDIT: List your key skills here -->
+                <ul class="skills-list">
+                    <li>HTML5 & CSS3</li>
+                    <li>JavaScript (ES6+)</li>
+                    <li>TypeScript</li>
+                    <li>React & Redux</li>
+                    <li>Node.js & Express</li>
+                    <li>Python & Django</li>
+                    <li>SQL & NoSQL Databases</li>
+                    <li>Docker & Kubernetes</li>
+                    <li>Agile Methodologies</li>
+                    <li>CI/CD Pipelines</li>
+                </ul>
+            </section>
+
+            <!-- PROJECTS SECTION -->
+            <section class="section">
+                <h2>Featured Projects</h2>
+                <div class="projects-grid">
+                    <!-- EDIT: Project 1 -->
+                    <div class="project-card">
+                        <h3>Project One: "ConnectSphere" Social App</h3>
+                        <p>A full-stack social networking application built with the MERN stack (MongoDB, Express, React, Node.js). Features include real-time chat, user authentication, and a dynamic news feed.</p>
+                    </div>
+
+                    <!-- EDIT: Project 2 -->
+                    <div class="project-card">
+                        <h3>Project Two: "DataViz" Analytics Dashboard</h3>
+                        <p>An interactive data visualization dashboard using D3.js and React. It fetches data from a public API and presents it through dynamic charts and graphs to provide actionable insights.</p>
+                    </div>
+
+                    <!-- EDIT: Project 3 (Optional) -->
+                    <div class="project-card">
+                        <h3>Project Three: "CloudDeploy" Automation Script</h3>
+                        <p>A collection of Python scripts using Boto3 to automate the deployment of web applications to AWS EC2 instances, reducing deployment time by 90%.</p>
+                    </div>
+                    
+                    <!-- EDIT: Project 4 (Optional) -->
+                    <div class="project-card">
+                        <h3>Project Four: E-Commerce Platform API</h3>
+                        <p>A robust RESTful API for an e-commerce site built with Django REST Framework. Includes features like product management, user cart, and order processing with JWT authentication.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- CONTACT SECTION -->
+            <section class="section contact-section">
+                <h2>Get In Touch</h2>
+                <p>I'm currently seeking new opportunities and am open to collaboration. Let's connect!</p>
+                <ul class="social-links">
+                    <!-- EDIT: Replace '#' with your actual links -->
+                    <li><a href="mailto:jane.smith@email.com">Email</a></li>
+                    <li><a href="#" target="_blank">LinkedIn</a></li>
+                    <li><a href="#" target="_blank">GitHub</a></li>
+                    <li><a href="#" target="_blank">Portfolio</a></li>
+                </ul>
+            </section>
+        </main>
+        
+        <!-- =================================== -->
+        <!-- FOOTER                            -->
+        <!-- =================================== -->
+        <footer class="footer">
+            <!-- EDIT: Your Name -->
+            <p>&copy; 2024 Jane Smith. Coded with ❤️.</p>
+        </footer>
+
+    </div>
+
+</body>
+</html>
